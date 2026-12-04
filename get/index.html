@@ -16,7 +16,9 @@ var q=new URLSearchParams(location.search),l=q.get("l"),src=(q.get("src")||"web"
 function play(cc){return "https://play.google.com/store/apps/details?id=com.tapa.korean."+cc+"&referrer="+encodeURIComponent("utm_source="+src+"&utm_medium=social&utm_campaign=launch2026")}
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
 if(ios&&IOS_LIVE)location.replace(APP+"?ct="+src+"&mt=8");
-else if(and&&l&&L.some(function(x){return x[1]===l}))location.replace(play(l));
+function ok(c){return L.some(function(x){return x[1]===c})}
+if(!ok(l)){var M={mn:"mn",uk:"ua",uz:"uz",tl:"ph",fil:"ph",ja:"jp",zh:"cn",th:"th",vi:"vn",id:"id","in":"id",en:"en"};l=null;(navigator.languages||[navigator.language||""]).some(function(x){var c=M[String(x).toLowerCase().split(/[-_]/)[0]];if(c)l=c;return !!c})}
+if(!(ios&&IOS_LIVE)&&and&&l)location.replace(play(l));
 var g=document.getElementById("g");L.forEach(function(x){var a=document.createElement("a");a.href=play(x[1]);a.textContent=x[0];g.appendChild(a)});
 if(IOS_LIVE)document.getElementById("ios").href=APP+"?ct="+src+"&mt=8";
 </script></body></html>
