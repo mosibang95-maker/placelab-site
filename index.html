@@ -8,108 +8,207 @@
 <meta property="og:title" content="PlaceLAB Inc.">
 <meta property="og:description" content="PlaceLAB Inc. (주식회사 플레이스랩) — app & software development, advertising, interior design and product design. Makers of TAPA TOPIK, Jeongi Life, Hurga and Kalapit.">
 <meta property="og:image" content="https://placelabinc.com/logo/png/placelab-logo-1200.png">
+<meta name="theme-color" content="#F4F1EA">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/logo/png/placelab-symbol-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/home.css?v=2">
+<script defer src="/home.js?v=2"></script>
 </head>
-<body>
+<body class="home">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ko">본문 바로가기</span></a>
+
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/logo/placelab-wordmark-white.svg" alt="PlaceLAB Inc."></a>
-    <button class="burger" id="burger" type="button" aria-label="Menu">☰</button>
-    <nav class="menu" id="menu"><div class="item"><a href="/about/"><span lang="ko">회사소개</span><span lang="en">About</span></a></div><div class="item"><a href="/business/"><span lang="ko">사업분야</span><span lang="en">Business</span></a></div><div class="item"><a href="/tapa-topik/"><span lang="ko">서비스</span><span lang="en">Products</span></a><div class="sub"><a href="/tapa-topik/">TAPA TOPIK</a><a href="/jeongi/"><span lang="ko">전기로운생활</span><span lang="en">Jeongi Life</span></a><a href="/hurga/">Hurga</a><a href="/kalapit/">Kalapit</a></div></div><div class="item"><a href="/notice/"><span lang="ko">고객지원</span><span lang="en">Support</span></a><div class="sub"><a href="/notice/"><span lang="ko">공지사항</span><span lang="en">Notices</span></a><a href="/privacy/"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a><a href="/terms/"><span lang="ko">이용약관</span><span lang="en">Terms of Service</span></a><a href="/delete-account/"><span lang="ko">계정 삭제 안내</span><span lang="en">Account deletion</span></a></div></div><div class="item"><a href="/contact/"><span lang="ko">문의하기</span><span lang="en">Contact</span></a></div><div class="item"><button class="lang-btn" id="langBtn" type="button">EN</button></div></nav>
+  <div class="pill">
+    <a class="brand" href="/" aria-label="PlaceLAB Inc."><img src="/logo/placelab-wordmark.svg" alt="PlaceLAB Inc." width="120" height="26"></a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <div class="item"><a href="/about/"><span lang="ko">회사소개</span><span lang="en">About</span></a></div>
+      <div class="item"><a href="/business/"><span lang="ko">사업분야</span><span lang="en">Business</span></a></div>
+      <div class="item"><a href="#products"><span lang="ko">서비스</span><span lang="en">Products</span></a><div class="sub"><a href="/tapa-topik/">TAPA TOPIK</a><a href="/jeongi/"><span lang="ko">전기로운생활</span><span lang="en">Jeongi Life</span></a><a href="/hurga/">Hurga</a><a href="/kalapit/">Kalapit</a></div></div>
+      <div class="item"><a href="/notice/"><span lang="ko">고객지원</span><span lang="en">Support</span></a><div class="sub"><a href="/notice/"><span lang="ko">공지사항</span><span lang="en">Notices</span></a><a href="/privacy/"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a><a href="/terms/"><span lang="ko">이용약관</span><span lang="en">Terms of Service</span></a><a href="/delete-account/"><span lang="ko">계정 삭제 안내</span><span lang="en">Account deletion</span></a></div></div>
+      <div class="item"><button class="lang-btn" id="langBtn" type="button">한국어</button></div>
+    </nav>
+    <a class="nav-cta" href="/contact/"><span lang="en">Let's talk</span><span lang="ko">문의하기</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr" lang="en">Menu</span><span class="sr" lang="ko">메뉴</span><i></i><i></i></button>
   </div>
 </header>
-<main>
 
-<section class="hero">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <div class="wrap">
-    <div class="eyebrow rv">PlaceLAB Inc. · Est. 2026</div>
-    <h1 class="rv d1" lang="en"><span class="thin">We make</span><br><span class="rot" data-words="Apps.|Ads.|Spaces.|Products."><span>Apps.</span></span></h1>
-    <h1 class="rv d1" lang="ko"><span class="thin">우리는</span><br><span class="rot" data-words="앱을|광고를|공간을|제품을"><span>앱을</span></span> <span class="thin">만듭니다</span></h1>
-    <p lang="ko" class="lead rv d2">주식회사 플레이스랩은 앱·소프트웨어, 광고·마케팅, 인테리어, 제품 디자인을 한 팀에서 다룹니다. 화면부터 공간, 손에 쥐는 제품까지 — 쓰는 사람의 경험을 중심에 두고 만듭니다.</p><p lang="en" class="lead rv d2">PlaceLAB Inc. handles apps & software, advertising, interior and product design in one team. From screens to spaces to the products in your hand — we build around the people who use them.</p>
-    <div class="btns rv d3"><a class="btn primary" href="/business/"><span lang="ko">사업분야 보기 →</span><span lang="en">What we do →</span></a><a class="btn ghost" href="/contact/"><span lang="ko">프로젝트 문의</span><span lang="en">Start a project</span></a></div>
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <a class="news" href="/hurga/"><b>NEW</b><span lang="en">Hurga is live on Google Play &amp; App Store</span><span lang="ko">Hurga, Google Play · App Store 출시</span><span aria-hidden="true">→</span></a>
+  <h1 id="hero-title">
+    <span lang="en"><span class="sr">We make apps, ads, spaces and products people use.</span><span aria-hidden="true" class="h-line">We make</span><span aria-hidden="true" class="h-line"><span class="swap" data-words="apps|ads|spaces|products"><span>apps</span></span></span><span aria-hidden="true" class="h-line">people use<b class="dot">.</b></span></span>
+    <span lang="ko"><span class="sr">사람이 쓰는 앱, 광고, 공간, 제품을 만듭니다.</span><span aria-hidden="true" class="h-line">사람이 쓰는</span><span aria-hidden="true" class="h-line"><span class="swap" data-words="앱을|광고를|공간을|제품을"><span>앱을</span></span></span><span aria-hidden="true" class="h-line">만듭니다<b class="dot">.</b></span></span>
+  </h1>
+  <div class="hero-foot">
+    <p class="lead" lang="en">PlaceLAB Inc. handles apps &amp; software, advertising, interior and product design in one team — from screens to spaces to the products in your hand.</p>
+    <p class="lead" lang="ko">주식회사 플레이스랩은 앱·소프트웨어, 광고·마케팅, 인테리어, 제품 디자인을 한 팀에서 다룹니다. 화면부터 공간, 손에 쥐는 제품까지.</p>
+    <div class="cta-row">
+      <a class="btn ink" href="#products"><span lang="en">See our products</span><span lang="ko">서비스 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn paper" href="/contact/"><span lang="en">Start a project</span><span lang="ko">프로젝트 문의</span></a>
+    </div>
   </div>
-  <div class="scroll-hint">Scroll</div>
+
+  <div class="float-icons" aria-hidden="true">
+    <img class="fi f1" src="/img/icon.png" alt="" width="120" height="120" data-depth="18">
+    <img class="fi f2" src="/img/hurga/icon.png" alt="" width="120" height="120" data-depth="30">
+    <img class="fi f3" src="/img/jeongi/icon.png" alt="" width="120" height="120" data-depth="12">
+    <img class="fi f4" src="/img/kalapit/icon.png" alt="" width="120" height="120" data-depth="24">
+  </div>
+  <svg class="sticker" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+    <circle cx="100" cy="100" r="97" fill="#FF5A4E" stroke="#111" stroke-width="4"/>
+    <text><textPath href="#circ">PLACELAB INC · EST. 2026 · CHUNCHEON · KOREA ·</textPath></text>
+    <circle cx="100" cy="100" r="18" fill="#111"/>
+  </svg>
 </section>
 
-<div class="tapes" aria-hidden="true">
-  <div class="tape t1"><div class="track"><span>App &amp; Software</span><span class='star'>✦</span><span>Advertising</span><span class='star'>✦</span><span>Interior Design</span><span class='star'>✦</span><span>Product Design</span><span class='star'>✦</span><span>App &amp; Software</span><span class='star'>✦</span><span>Advertising</span><span class='star'>✦</span><span>Interior Design</span><span class='star'>✦</span><span>Product Design</span><span class='star'>✦</span><span>App &amp; Software</span><span class='star'>✦</span><span>Advertising</span><span class='star'>✦</span><span>Interior Design</span><span class='star'>✦</span><span>Product Design</span><span class='star'>✦</span><span>App &amp; Software</span><span class='star'>✦</span><span>Advertising</span><span class='star'>✦</span><span>Interior Design</span><span class='star'>✦</span><span>Product Design</span><span class='star'>✦</span></div></div>
-  <div class="tape t2"><div class="track"><span>place lab.</span><span class='star'>✦</span><span>TAPA TOPIK</span><span class='star'>✦</span><span>전기로운생활</span><span class='star'>✦</span><span>Study less. Pass faster.</span><span class='star'>✦</span><span>place lab.</span><span class='star'>✦</span><span>TAPA TOPIK</span><span class='star'>✦</span><span>전기로운생활</span><span class='star'>✦</span><span>Study less. Pass faster.</span><span class='star'>✦</span><span>place lab.</span><span class='star'>✦</span><span>TAPA TOPIK</span><span class='star'>✦</span><span>전기로운생활</span><span class='star'>✦</span><span>Study less. Pass faster.</span><span class='star'>✦</span><span>place lab.</span><span class='star'>✦</span><span>TAPA TOPIK</span><span class='star'>✦</span><span>전기로운생활</span><span class='star'>✦</span><span>Study less. Pass faster.</span><span class='star'>✦</span></div></div>
-</div>
-
-<section class="block"><div class="wrap">
-  <div class="row-head rv">
-    <div><div class="eyebrow">Business</div><h2><span lang="ko">한 팀, <em>네 가지</em> 일</span><span lang="en">One team, <em>four</em> crafts</span></h2><p lang="ko" class="sub">디지털과 공간, 제품을 넘나들며 기획부터 운영까지 함께합니다.</p><p lang="en" class="sub">From planning to operation — across digital, space and product.</p></div>
-    <div class="hs-nav"><button type="button" data-hs="-1" aria-label="Previous">←</button><button type="button" data-hs="1" aria-label="Next">→</button></div>
-  </div>
-  <div class="hscroll rv d1" id="hs">
-    <a class="bcard c1" href="/business/"><span class="emo">📱</span><div class="num">01</div><h3 lang="ko">앱·소프트웨어 개발</h3><h3 lang="en">App & software development</h3><p lang="ko">모바일 앱과 웹 서비스를 기획하고, 디자인하고, 개발해 운영까지 맡습니다.</p><p lang="en">We plan, design, build and operate mobile apps and web services.</p><ul lang="ko"><li>Android · iOS 앱 개발</li><li>웹 서비스 · 관리자 도구</li><li>다국어 서비스 구축·운영</li><li>자체 서비스 개발 (TAPA TOPIK, 전기로운생활, Hurga, Kalapit)</li></ul><ul lang="en"><li>Android and iOS apps</li><li>Web services and admin tools</li><li>Multilingual service build and operation</li><li>Our own products (TAPA TOPIK, Jeongi Life, Hurga, Kalapit)</li></ul></a><a class="bcard c2" href="/business/"><span class="emo">📣</span><div class="num">02</div><h3 lang="ko">광고·마케팅 대행</h3><h3 lang="en">Advertising & marketing</h3><p lang="ko">브랜드와 서비스가 필요한 사람에게 닿도록 광고와 마케팅을 기획하고 운영합니다.</p><p lang="en">We plan and run advertising and marketing that reaches the right people.</p><ul lang="ko"><li>온라인 · SNS 광고 운영</li><li>홍보 콘텐츠 · 영상 기획</li><li>앱 스토어 최적화(ASO) · 앱 마케팅</li></ul><ul lang="en"><li>Online and social media ads</li><li>Promotional content and video</li><li>App store optimization and app marketing</li></ul></a><a class="bcard c3" href="/business/"><span class="emo">🛋️</span><div class="num">03</div><h3 lang="ko">인테리어 디자인</h3><h3 lang="en">Interior design</h3><p lang="ko">공간의 쓰임과 브랜드에 맞춰, 사람이 머물고 싶은 공간을 디자인합니다.</p><p lang="en">We design spaces people want to stay in, fitted to their use and brand.</p><ul lang="ko"><li>상업 · 업무 공간 디자인</li><li>공간 기획 · 레이아웃 설계</li><li>브랜드 공간 연출</li></ul><ul lang="en"><li>Commercial and office spaces</li><li>Space planning and layout</li><li>Branded spaces</li></ul></a><a class="bcard c4" href="/business/"><span class="emo">📦</span><div class="num">04</div><h3 lang="ko">제품 디자인</h3><h3 lang="en">Product design</h3><p lang="ko">쓰기 편하고 브랜드의 개성이 드러나는 제품과 패키지를 디자인합니다.</p><p lang="en">We design products and packaging that are easy to use and carry the brand.</p><ul lang="ko"><li>제품 기획 · 디자인</li><li>패키지 디자인</li><li>브랜드 아이덴티티 디자인</li></ul><ul lang="en"><li>Product planning and design</li><li>Packaging design</li><li>Brand identity design</li></ul></a>
-  </div>
-</div></section>
-
-<section class="block dark"><div class="wrap">
-  <div class="rv"><div class="eyebrow">Products</div><h2><span lang="ko">우리가 직접 만들고<br><em>운영하는</em> 서비스</span><span lang="en">Products we <em>build</em><br>and run ourselves</span></h2></div>
-  <div class="grid prods" style="margin-top:34px">
-    <a class="prod tapa rv d1" href="/tapa-topik/"><div class="top"><img src="/img/icon.png" alt=""><div><h3>TAPA TOPIK <span class="badge"><span lang="ko">출시</span><span lang="en">Live</span></span></h3><span><span lang="ko">외국인을 위한 TOPIK 학습 앱</span><span lang="en">TOPIK learning app</span></span></div></div><p lang="ko">10개 언어로 해설·번역을 제공하는 TOPIK 문제·모의시험·AI 쓰기 첨삭·단어 학습 앱.</p><p lang="en">TOPIK questions, mock exams, AI writing feedback and vocabulary — in 10 languages.</p><span class="more"><span lang="ko">자세히 보기 →</span><span lang="en">Explore →</span></span></a>
-    <a class="prod jeongi rv d2" href="/jeongi/"><div class="top"><img src="/img/jeongi/icon.png" alt=""><div><h3><span lang="ko">전기로운생활</span><span lang="en">Jeongi Life</span> <span class="badge y"><span lang="ko">출시 예정</span><span lang="en">Coming soon</span></span></h3><span><span lang="ko">현장 전기 업무를 한 앱에서</span><span lang="en">Field electrical work in one app</span></span></div></div><p lang="ko">KEC 기준 전선·차단기 계산, 조항 검색, 사용전검사, 현장 PDF 보고서까지 — 오프라인에서 무료로.</p><p lang="en">KEC-based cable & breaker sizing, code search, inspections and site PDF reports — free and offline.</p><span class="more"><span lang="ko">자세히 보기 →</span><span lang="en">Explore →</span></span></a>
-    <a class="prod hurga rv d3" href="/hurga/"><div class="top"><img src="/img/hurga/icon.png" alt=""><div><h3>Hurga <span class="badge y"><span lang="ko">출시 예정</span><span lang="en">Coming soon</span></span></h3><span><span lang="ko">몽골 동네 생활 앱</span><span lang="en">Neighborhood app for Mongolia</span></span></div></div><p lang="ko">동네 중고거래, 동네 기술자 찾기, 동네 소식, 동네 가게·지도를 한 앱에서. 몽골어·영어.</p><p lang="en">Buy and sell nearby, find local technicians, neighborhood news, and local shops on a map — in Mongolian and English.</p><span class="more"><span lang="ko">자세히 보기 →</span><span lang="en">Explore →</span></span></a>
-    <a class="prod kalapit rv d4" href="/kalapit/"><div class="top"><img src="/img/kalapit/icon.png" alt=""><div><h3>Kalapit <span class="badge y"><span lang="ko">출시 예정</span><span lang="en">Coming soon</span></span></h3><span><span lang="ko">필리핀 바랑가이 생활 앱</span><span lang="en">Barangay app for the Philippines</span></span></div></div><p lang="ko">동네 중고거래, 동네 기술자 찾기, 동네생활, 동네 가게·지도, 동네 알바를 한 앱에서. 타갈로그어·영어·비사야어.</p><p lang="en">Buy and sell nearby, find local technicians, neighborhood life, local shops on a map and local jobs — in Tagalog, English and Bisaya.</p><span class="more"><span lang="ko">자세히 보기 →</span><span lang="en">Explore →</span></span></a>
-  </div>
-</div>
-<div class="shots-marquee" style="margin-top:56px" aria-hidden="true"><div class="track"><img src="/img/01_home.jpg" alt="" loading="lazy"><img src="/img/jeongi/02_calc.jpg" alt="" loading="lazy"><img src="/img/04_questions.jpg" alt="" loading="lazy"><img src="/img/hurga/01_onboarding.jpg" alt="" loading="lazy"><img src="/img/kalapit/01_home.jpg" alt="" loading="lazy"><img src="/img/jeongi/04_inspect.jpg" alt="" loading="lazy"><img src="/img/03_writing_ai.jpg" alt="" loading="lazy"><img src="/img/hurga/02_feed.jpg" alt="" loading="lazy"><img src="/img/jeongi/06_search.jpg" alt="" loading="lazy"><img src="/img/jeongi/01_home.jpg" alt="" loading="lazy"><img src="/img/jeongi/08_panel.jpg" alt="" loading="lazy"><img src="/img/hurga/04_pros.jpg" alt="" loading="lazy"><img src="/img/01_home.jpg" alt="" loading="lazy"><img src="/img/jeongi/02_calc.jpg" alt="" loading="lazy"><img src="/img/04_questions.jpg" alt="" loading="lazy"><img src="/img/hurga/01_onboarding.jpg" alt="" loading="lazy"><img src="/img/kalapit/01_home.jpg" alt="" loading="lazy"><img src="/img/jeongi/04_inspect.jpg" alt="" loading="lazy"><img src="/img/03_writing_ai.jpg" alt="" loading="lazy"><img src="/img/hurga/02_feed.jpg" alt="" loading="lazy"><img src="/img/jeongi/06_search.jpg" alt="" loading="lazy"><img src="/img/jeongi/01_home.jpg" alt="" loading="lazy"><img src="/img/jeongi/08_panel.jpg" alt="" loading="lazy"><img src="/img/hurga/04_pros.jpg" alt="" loading="lazy"></div></div>
-<div class="wrap" style="margin-top:64px"><div class="facts rv">
-  <div><div class="big">10</div><span lang="ko">TAPA TOPIK 지원 언어</span><span lang="en">Languages in TAPA TOPIK</span></div>
-  <div><div class="big">1,400+</div><span lang="ko">실전형 TOPIK 문제</span><span lang="en">Exam-style TOPIK questions</span></div>
-  <div><div class="big">20</div><span lang="ko">전기로운생활 현장 도구</span><span lang="en">Field tools in Jeongi Life</span></div>
-  <div><div class="big">4</div><span lang="ko">Hurga 동네 서비스 (중고·기술자·소식·가게)</span><span lang="en">Neighborhood services in Hurga</span></div>
-  <div><div class="big">5</div><span lang="ko">Kalapit 동네 서비스 (중고·기술자·생활·가게·알바)</span><span lang="en">Neighborhood services in Kalapit</span></div>
-  <div><div class="big">4</div><span lang="ko">사업 분야</span><span lang="en">Business areas</span></div>
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="mq-track">
+  <span>App &amp; Software</span><i>✺</i><span>Advertising</span><i>✺</i><span>Interior Design</span><i>✺</i><span>Product Design</span><i>✺</i>
+  <span>App &amp; Software</span><i>✺</i><span>Advertising</span><i>✺</i><span>Interior Design</span><i>✺</i><span>Product Design</span><i>✺</i>
 </div></div>
+
+<!-- PRODUCTS BENTO -->
+<section class="products" id="products" aria-labelledby="prod-title">
+  <div class="sec-head rv">
+    <p class="chip">Products</p>
+    <h2 id="prod-title"><span lang="en">Built and run by us.<br><mark>Four</mark> apps.</span><span lang="ko">직접 만들고 운영하는<br><mark>네 개</mark>의 서비스.</span></h2>
+  </div>
+
+  <div class="bento">
+    <a class="card c-tapa rv" href="/tapa-topik/">
+      <div class="c-top"><img class="ico" src="/img/icon.png" alt="" width="64" height="64" loading="lazy"><span class="badge live"><span lang="en">Live</span><span lang="ko">출시</span></span></div>
+      <h3>TAPA TOPIK</h3>
+      <p class="c-tag" lang="en">TOPIK learning app for people learning Korean.</p><p class="c-tag" lang="ko">외국인을 위한 TOPIK 학습 앱.</p>
+      <p class="c-body" lang="en">Questions, mock exams, AI writing feedback and vocabulary — explained in 10 languages.</p>
+      <p class="c-body" lang="ko">문제·모의시험·AI 쓰기 첨삭·단어 학습 — 10개 언어 해설·번역.</p>
+      <div class="c-stats"><span><b>10</b><span lang="en">languages</span><span lang="ko">언어</span></span><span><b>1,400+</b><span lang="en">questions</span><span lang="ko">문제</span></span></div>
+      <img class="peek" src="/img/04_questions.jpg" alt="" width="540" height="960" loading="lazy">
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+
+    <a class="card c-hurga rv" href="/hurga/">
+      <div class="c-top"><img class="ico" src="/img/hurga/icon.png" alt="" width="64" height="64" loading="lazy"><span class="badge live"><span lang="en">Live</span><span lang="ko">출시</span></span></div>
+      <h3>Hurga <small>Хурга</small></h3>
+      <p class="c-tag" lang="en">The neighborhood app for Mongolia.</p><p class="c-tag" lang="ko">몽골 동네 생활 앱.</p>
+      <p class="c-body" lang="en">Buy and sell nearby, local technicians, neighborhood news and local shops on a map.</p>
+      <p class="c-body" lang="ko">동네 중고거래, 기술자 찾기, 동네 소식, 동네 가게·지도.</p>
+      <img class="peek" src="/img/hurga/02_feed.jpg" alt="" width="540" height="960" loading="lazy">
+      <img class="mascot" src="/img/hurga/lamb-plain.svg" alt="" width="120" height="120" loading="lazy">
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+
+    <div class="card c-globe rv">
+      <canvas id="globe" aria-hidden="true"></canvas>
+      <div class="g-cap">
+        <p class="chip dark">Where</p>
+        <p class="g-title" lang="en">From Chuncheon<br>across Asia.</p><p class="g-title" lang="ko">춘천에서<br>아시아로.</p>
+        <ul class="g-legend">
+          <li><i style="--c:#FF5A4E"></i><span lang="en">HQ · Chuncheon</span><span lang="ko">본사 · 춘천</span></li>
+          <li><i style="--c:#9D7CF4"></i>Hurga · <span lang="en">Mongolia</span><span lang="ko">몽골</span></li>
+          <li><i style="--c:#FFB547"></i>Kalapit · <span lang="en">Philippines</span><span lang="ko">필리핀</span></li>
+          <li><i style="--c:#1FB5A3"></i>TAPA · <span lang="en">10 languages</span><span lang="ko">10개 언어</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="card c-jeongi rv" href="/jeongi/">
+      <div class="c-top"><img class="ico" src="/img/jeongi/icon.png" alt="" width="64" height="64" loading="lazy"><span class="badge soon"><span lang="en">Coming soon</span><span lang="ko">출시 예정</span></span></div>
+      <h3><span lang="en">Jeongi Life</span><span lang="ko">전기로운생활</span></h3>
+      <p class="c-tag" lang="en">Field electrical work in one app.</p><p class="c-tag" lang="ko">현장 전기 업무를 한 앱에서.</p>
+      <p class="c-body" lang="en">KEC-based sizing, code search, inspections and site PDF reports — free and offline.</p>
+      <p class="c-body" lang="ko">KEC 기준 계산, 조항 검색, 사용전검사, 현장 PDF 보고서 — 무료·오프라인.</p>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+
+    <a class="card c-kalapit rv" href="/kalapit/">
+      <div class="c-top"><img class="ico" src="/img/kalapit/icon.png" alt="" width="64" height="64" loading="lazy"><span class="badge soon"><span lang="en">Coming soon</span><span lang="ko">출시 예정</span></span></div>
+      <h3>Kalapit</h3>
+      <p class="c-tag" lang="en">The barangay app for the Philippines.</p><p class="c-tag" lang="ko">필리핀 바랑가이 생활 앱.</p>
+      <p class="c-body" lang="en">Buy and sell, technicians, neighborhood life, shops and local jobs — in Tagalog, English and Bisaya.</p>
+      <p class="c-body" lang="ko">중고거래, 기술자, 동네생활, 가게, 동네 알바 — 타갈로그어·영어·비사야어.</p>
+      <img class="mascot" src="/img/kalapit/carabao-deal.webp" alt="" width="120" height="120" loading="lazy">
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+
+    <div class="card c-num rv"><b class="count" data-to="20">20</b><span lang="en">Field tools in Jeongi Life</span><span lang="ko">전기로운생활 현장 도구</span></div>
+    <div class="card c-num alt rv"><b class="count" data-to="5">5</b><span lang="en">Neighborhood services in Kalapit</span><span lang="ko">Kalapit 동네 서비스</span></div>
+  </div>
 </section>
 
-<section class="block"><div class="wrap"><div class="cta rv">
-  <h2><span lang="ko">함께 만들 일이 있나요?</span><span lang="en">Got something to build?</span></h2>
-  <p lang="ko">앱 개발, 광고, 공간·제품 디자인 — 아이디어 한 줄이면 충분합니다.</p><p lang="en">Apps, ads, spaces or products — one line about your idea is enough.</p>
-  <a class="mail" href="mailto:placelab@placelabinc.com">placelab@placelabinc.com →</a>
-</div></div></section>
+<!-- CRAFTS -->
+<section class="crafts" aria-labelledby="crafts-title">
+  <div class="sec-head rv">
+    <p class="chip">Business</p>
+    <h2 id="crafts-title"><span lang="en">One team.<br><mark>Four</mark> crafts.</span><span lang="ko">한 팀,<br><mark>네 가지</mark> 일.</span></h2>
+  </div>
+  <ol class="craft-grid">
+    <li class="rv"><a class="craft" href="/business/">
+      <span class="no">01</span>
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 38h6"/></svg>
+      <h3><span lang="en">App &amp; Software</span><span lang="ko">앱·소프트웨어 개발</span></h3>
+      <p lang="en">Android, iOS, web services and admin tools — planned, built and operated, in many languages.</p>
+      <p lang="ko">Android · iOS 앱, 웹 서비스·관리자 도구를 기획·개발하고 다국어로 운영합니다.</p>
+    </a></li>
+    <li class="rv"><a class="craft" href="/business/">
+      <span class="no">02</span>
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20v8l26 10V10L6 20Z"/><path d="M32 18c4 1 6 3.5 6 6s-2 5-6 6M12 30l3 12h6l-2-10"/></svg>
+      <h3><span lang="en">Advertising</span><span lang="ko">광고·마케팅 대행</span></h3>
+      <p lang="en">Online and social ads, promotional content and video, ASO and app marketing.</p>
+      <p lang="ko">온라인·SNS 광고, 홍보 콘텐츠·영상, 앱 스토어 최적화(ASO)·앱 마케팅.</p>
+    </a></li>
+    <li class="rv"><a class="craft" href="/business/">
+      <span class="no">03</span>
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V24h28v16M14 24v-6a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v6"/></svg>
+      <h3><span lang="en">Interior Design</span><span lang="ko">인테리어 디자인</span></h3>
+      <p lang="en">Commercial and office spaces, space planning and branded spaces people want to stay in.</p>
+      <p lang="ko">상업·업무 공간, 공간 기획·레이아웃, 머물고 싶은 브랜드 공간.</p>
+    </a></li>
+    <li class="rv"><a class="craft" href="/business/">
+      <span class="no">04</span>
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 14v20L24 44 6 34V14L24 4Z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg>
+      <h3><span lang="en">Product Design</span><span lang="ko">제품 디자인</span></h3>
+      <p lang="en">Product planning and design, packaging and brand identity.</p>
+      <p lang="ko">제품 기획·디자인, 패키지, 브랜드 아이덴티티.</p>
+    </a></li>
+  </ol>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers" aria-labelledby="num-title">
+  <h2 id="num-title" class="sr"><span lang="en">In numbers</span><span lang="ko">숫자로 보기</span></h2>
+  <ul>
+    <li class="rv"><b class="count" data-to="10">10</b><span lang="en">Languages in TAPA TOPIK</span><span lang="ko">TAPA TOPIK 지원 언어</span></li>
+    <li class="rv"><b class="count" data-to="1400" data-suffix="+">1,400+</b><span lang="en">Exam-style TOPIK questions</span><span lang="ko">실전형 TOPIK 문제</span></li>
+    <li class="rv"><b class="count" data-to="4">4</b><span lang="en">Neighborhood services in Hurga</span><span lang="ko">Hurga 동네 서비스</span></li>
+    <li class="rv"><b class="count" data-to="4">4</b><span lang="en">Business areas</span><span lang="ko">사업 분야</span></li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" aria-labelledby="contact-title">
+  <div class="contact-card rv">
+    <h2 id="contact-title"><span lang="en">Got something<br>to build?</span><span lang="ko">함께 만들 일이<br>있나요?</span></h2>
+    <p lang="en">Apps, ads, spaces or products — one line about your idea is enough.</p>
+    <p lang="ko">앱 개발, 광고, 공간·제품 디자인 — 아이디어 한 줄이면 충분합니다.</p>
+    <a class="mail" href="mailto:placelab@placelabinc.com"><span>placelab@placelabinc.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <img class="contact-lamb" src="/img/hurga/lamb-community.svg" alt="" width="160" height="160" loading="lazy">
+  </div>
+</section>
 </main>
-<footer>
-  <div class="wrap">
-    <div class="bigword">place<b>lab.</b></div>
-    <div class="links"><a href="/privacy/"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a><a href="/terms/"><span lang="ko">이용약관</span><span lang="en">Terms of Service</span></a><a href="/contact/"><span lang="ko">문의하기</span><span lang="en">Contact</span></a><a href="https://www.instagram.com/tapa.topik.korean/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/1563011980218360" target="_blank" rel="noopener">Facebook</a></div>
+
+<footer class="foot">
+  <div class="bigword" aria-hidden="true">place<b>lab.</b></div>
+  <div class="foot-grid">
+    <nav class="links" aria-label="Footer"><a href="/privacy/"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy Policy</span></a><a href="/terms/"><span lang="ko">이용약관</span><span lang="en">Terms of Service</span></a><a href="/contact/"><span lang="ko">문의하기</span><span lang="en">Contact</span></a><a href="https://www.instagram.com/tapa.topik.korean/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/1563011980218360" target="_blank" rel="noopener">Facebook</a></nav>
     <p><span lang="ko">주식회사 플레이스랩 · 대표이사 이수영 · 사업자등록번호 861-86-03653<br>강원특별자치도 춘천시 효자로 121, 4층 에이24호 · placelab@placelabinc.com</span><span lang="en">PlaceLAB Inc. · CEO Soo Young Lee · Business registration no. 861-86-03653<br>4F A-24, 121 Hyoja-ro, Chuncheon-si, Gangwon-do, Republic of Korea · placelab@placelabinc.com</span></p>
     <p>© 2026 PlaceLAB Inc. All rights reserved.</p>
   </div>
 </footer>
-<script>
-  var html = document.documentElement, btn = document.getElementById("langBtn");
-  function setLang(l) { html.dataset.lang = l; html.lang = l; btn.textContent = l === "ko" ? "EN" : "한국어"; try { localStorage.setItem("pl_lang", l); } catch (e) {} }
-  var q = new URLSearchParams(location.search).get("lang"), saved = null;
-  try { saved = localStorage.getItem("pl_lang"); } catch (e) {}
-  // 기본은 영어 — ?lang=ko 또는 한국어 버튼으로 바꾼 사람은 그 선택을 기억
-  setLang(q === "en" || q === "ko" ? q : saved || "en");
-  btn.onclick = function () { setLang(html.dataset.lang === "ko" ? "en" : "ko"); };
-  document.getElementById("burger").onclick = function () { document.getElementById("menu").classList.toggle("open"); };
-  // 스크롤하면 나타남
-  var rvs = document.querySelectorAll(".rv");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
-    rvs.forEach(function (el) { io.observe(el); });
-  } else rvs.forEach(function (el) { el.classList.add("in"); });
-  // 첫 화면 단어 돌리기
-  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".rot").forEach(function (r) {
-    var w = r.getAttribute("data-words").split("|"), i = 0;
-    if (!still) setInterval(function () { i = (i + 1) % w.length; r.innerHTML = "<span>" + w[i] + "</span>"; }, 2200);
-  });
-  // 사업분야 좌우 넘기기 버튼
-  var hs = document.getElementById("hs");
-  document.querySelectorAll("[data-hs]").forEach(function (b) { b.onclick = function () { hs.scrollBy({ left: Number(b.getAttribute("data-hs")) * 380, behavior: "smooth" }); }; });
-</script>
 </body>
 </html>
