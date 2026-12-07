@@ -12,13 +12,22 @@
 <h2>Android — Google Play</h2><div class="g" id="g"></div></div>
 <script>
 var IOS_LIVE=true,APP="https://apps.apple.com/app/id6827870865",L=[["Монгол хэл","mn"],["Українська","ua"],["Oʻzbekcha","uz"],["Tagalog","ph"],["日本語","jp"],["简体中文","cn"],["ภาษาไทย","th"],["Tiếng Việt","vn"],["English","en"],["Bahasa Indonesia","id"]];
-var q=new URLSearchParams(location.search),l=q.get("l"),src=(q.get("src")||"web").replace(/[^a-z0-9_-]/gi,"");
+var q=new URLSearchParams(location.search),l=q.get("l"),src=(q.get("src")||"web").replace(/[^a-z0-9_-]/gi,"").slice(0,40);
 function play(cc){return "https://play.google.com/store/apps/details?id=com.tapa.korean."+cc+"&referrer="+encodeURIComponent("utm_source="+src+"&utm_medium=social&utm_campaign=launch2026")}
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
-if(ios&&IOS_LIVE)location.replace(APP+"?ct="+src+"&mt=8");
+// 유입 퍼널 기록 (funnel_events: get_view = 페이지 열림, get_store = 스토어로 보냄) — 실패하거나 0.7초 넘으면 그냥 이동
+var SB="https://zlzteilnrjpyhvvbmnnq.supabase.co",SK="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsenRlaWxucmpweWh2dmJtbm5xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1NDAyNzMsImV4cCI6MjA5MjExNjI3M30.55UjvNVyVvdXcB-M7Q1WVnbTdteVIVj9lmjckCxqfYI",PF=ios?"ios":and?"android":"web";
+function lg(ev,app,meta){if(!SB||!SK)return Promise.resolve();var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+var b={event:ev,src:src,app_id:app||null,platform:PF,lang:(navigator.languages||[navigator.language||""]).slice(0,3).join(",").slice(0,40),tz:tz.slice(0,40),meta:meta||null};
+try{return fetch(SB+"/rest/v1/funnel_events",{method:"POST",keepalive:true,headers:{apikey:SK,Authorization:"Bearer "+SK,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(b)}).catch(function(){})}catch(e){return Promise.resolve()}}
+function go(url,app,auto){var done=false;function n(){if(!done){done=true;location.replace(url)}}Promise.all([lg("get_view",null,{auto:auto}),lg("get_store",app,{auto:auto})]).then(n,n);setTimeout(n,700)}
 function ok(c){return L.some(function(x){return x[1]===c})}
 if(!ok(l)){var M={mn:"mn",uk:"ua",uz:"uz",tl:"ph",fil:"ph",ja:"jp",zh:"cn",th:"th",vi:"vn",id:"id","in":"id",en:"en"};l=null;(navigator.languages||[navigator.language||""]).some(function(x){var c=M[String(x).toLowerCase().split(/[-_]/)[0]];if(c)l=c;return !!c})}
-if(!(ios&&IOS_LIVE)&&and&&l)location.replace(play(l));
-var g=document.getElementById("g");L.forEach(function(x){var a=document.createElement("a");a.href=play(x[1]);a.textContent=x[0];g.appendChild(a)});
-if(IOS_LIVE)document.getElementById("ios").href=APP+"?ct="+src+"&mt=8";
+var IOSU=APP+"?ct="+src+"&mt=8";
+if(ios&&IOS_LIVE)go(IOSU,"ios",true);
+else if(and&&l)go(play(l),l,true);
+else lg("get_view",null,{auto:false});
+function clk(a,app){a.onclick=function(e){e.preventDefault();var u=a.href,d=false;function n(){if(!d){d=true;location.href=u}}lg("get_store",app,{auto:false}).then(n,n);setTimeout(n,700)}}
+var g=document.getElementById("g");L.forEach(function(x){var a=document.createElement("a");a.href=play(x[1]);a.textContent=x[0];clk(a,x[1]);g.appendChild(a)});
+if(IOS_LIVE){var ib=document.getElementById("ios");ib.href=IOSU;clk(ib,"ios")}
 </script></body></html>
