@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Gameplan placeholder mark: centre circle and kickoff spot. -->
+  <rect width="120" height="120" fill="#0A0B08"/>
+  <path d="M0 60h120" stroke="#D4FA4B" stroke-width="5" opacity=".45"/>
+  <circle cx="60" cy="60" r="30" fill="#0A0B08" stroke="#D4FA4B" stroke-width="7"/>
+  <circle cx="60" cy="60" r="9" fill="#D4FA4B"/>
+</svg>
