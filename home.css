@@ -2,6 +2,7 @@
 :root {
   --ink: #111111; --paper: #F4F1EA; --white: #FFFFFF; --line: #111111;
   --coral: #FF5A4E; --tapa: #1FB5A3; --jeongi: #F5E614; --hurga: #9D7CF4; --kalapit: #FFB547;
+  --maew: #7FB0FF; --saju: #2A1A3E; --game: #D4FA4B;
   --mute: #4A4A4A;
   --f-disp: "Unbounded", "Noto Sans KR", system-ui, sans-serif;
   --f-body: "Inter", "Noto Sans KR", -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
@@ -87,10 +88,12 @@ html[data-lang="ko"] h1 { letter-spacing: -.05em; line-height: 1.08; font-size: 
 
 .float-icons { position: absolute; right: var(--pad); top: 150px; width: min(34vw, 430px); aspect-ratio: 1; z-index: 1 }
 .fi { position: absolute; width: 38%; border: var(--bw) solid var(--ink); border-radius: 26%; box-shadow: var(--sh); background: #fff; animation: bob 6s ease-in-out infinite; transition: translate .5s var(--ease) }
-.f1 { left: 4%; top: 6%; --r: -8deg; animation-delay: 0s }
-.f2 { right: 2%; top: 0; width: 44%; --r: 7deg; animation-delay: -1.5s }
-.f3 { left: 18%; bottom: 4%; width: 34%; --r: 5deg; animation-delay: -3s }
-.f4 { right: 8%; bottom: 14%; width: 36%; --r: -6deg; animation-delay: -4.5s }
+.f1 { left: 0; top: 5%; width: 33%; --r: -8deg; animation-delay: 0s }
+.f2 { right: 0; top: 0; width: 39%; --r: 7deg; animation-delay: -1.5s }
+.f5 { left: 31%; top: 37%; width: 27%; --r: 4deg; animation-delay: -2.2s }
+.f3 { left: 5%; bottom: 7%; width: 29%; --r: 5deg; animation-delay: -3s }
+.f4 { right: 5%; bottom: 17%; width: 31%; --r: -6deg; animation-delay: -4.5s }
+.f6 { left: 40%; bottom: 0; width: 23%; --r: -5deg; animation-delay: -5.2s }
 @keyframes bob { 0%, 100% { transform: rotate(var(--r)) translateY(0) } 50% { transform: rotate(var(--r)) translateY(-14px) } }
 .sticker { position: absolute; z-index: 3; width: clamp(110px, 11vw, 160px); right: calc(var(--pad) + 6px); top: calc(150px + min(34vw, 430px) - 30px); animation: spin 22s linear infinite }
 .sticker text { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 1.6px; fill: var(--ink) }
@@ -101,9 +104,8 @@ html[data-lang="ko"] h1 { letter-spacing: -.05em; line-height: 1.08; font-size: 
 }
 @media (max-width: 760px) {
   .hero { padding-top: 116px; min-height: 0 }
-  .float-icons { position: relative; right: auto; top: auto; width: 100%; max-width: 360px; aspect-ratio: auto; height: 120px; margin: 34px 0 0; order: 3 }
-  .fi { width: 84px !important; top: 10px !important; bottom: auto !important; left: auto !important; right: auto !important }
-  .f1 { left: 0 !important } .f2 { left: 26% !important } .f3 { left: 52% !important } .f4 { left: 78% !important }
+  .float-icons { position: relative; right: auto; top: auto; width: 100%; max-width: 420px; aspect-ratio: auto; display: flex; gap: 10px; margin: 34px 0 0; order: 3 }
+  .fi { position: static; flex: 1 1 0; min-width: 0; width: auto !important; border-width: 2.5px; box-shadow: 3px 3px 0 var(--ink) }
 }
 
 /* ── marquee ── */
@@ -119,36 +121,38 @@ html[data-lang="ko"] h1 { letter-spacing: -.05em; line-height: 1.08; font-size: 
 .chip.dark { background: transparent; border-color: rgba(255,255,255,.5); color: #fff }
 h2 { margin: 0; font: 900 clamp(38px, 5.6vw, 88px)/1.04 var(--f-disp); letter-spacing: -.035em }
 html[data-lang="ko"] h2 { letter-spacing: -.05em; line-height: 1.15 }
+.sec-lead { max-width: 620px; margin: 22px 0 0; font-size: clamp(16px, 1.3vw, 18.5px); color: #2A2A2A }
 
 /* ── bento ── */
 .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(250px, auto); gap: 20px }
 .card { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 26px; border: var(--bw) solid var(--ink); border-radius: var(--r); background: var(--white); box-shadow: var(--sh); text-decoration: none; isolation: isolate; transition: transform .25s var(--ease), box-shadow .25s var(--ease) }
 a.card:hover { transform: translate(-4px, -4px); box-shadow: var(--sh-lg) }
 a.card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink) }
-.c-tapa { grid-column: 1 / 3; grid-row: span 2; background: var(--tapa) }
-.c-hurga { grid-column: 3 / 4; grid-row: span 2; background: var(--hurga) }
-.c-globe { grid-column: 4 / 5; grid-row: 1; background: var(--ink); color: #fff; padding: 22px }
-.c-num { grid-column: 4 / 5; grid-row: 2 }
-.c-jeongi { grid-column: 1 / 2; grid-row: 3; background: var(--jeongi) }
-.c-kalapit { grid-column: 2 / 4; grid-row: 3; background: var(--kalapit) }
-.c-num.alt { grid-column: 4 / 5; grid-row: 3 }
-.c-num.alt { background: var(--coral) }
+.c-tapa { grid-column: 1 / 3; grid-row: 1 / 3; background: var(--tapa) }
+.c-hurga { grid-column: 3 / 4; grid-row: 1 / 3; background: var(--hurga) }
+.c-saju { grid-column: 4 / 5; grid-row: 1 / 3; background: var(--saju); color: #FBF3E4 }
+.c-kalapit { grid-column: 1 / 3; grid-row: 3; background: var(--kalapit) }
+.c-maew { grid-column: 3 / 4; grid-row: 3; background: var(--maew) }
+.c-jeongi { grid-column: 4 / 5; grid-row: 3; background: var(--jeongi) }
+.c-game { grid-column: 1 / 3; grid-row: 4; background: var(--game) }
+.c-globe { grid-column: 3 / 5; grid-row: 4; background: var(--ink); color: #fff; padding: 22px; min-height: 300px }
 .c-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px }
 .ico { width: 60px; height: 60px; border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--ink); background: #fff }
-.badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--white); font: 700 12px var(--f-body); white-space: nowrap }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--white); color: var(--ink); font: 700 12px var(--f-body); white-space: nowrap }
 .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #18A957; border: 1.5px solid var(--ink) }
 .badge.soon::before { background: var(--kalapit) }
+.badge.dev::before { background: var(--white) }
+div.card .c-top .badge { margin-right: 0 }
 .card h3 { margin: 0; font: 900 clamp(28px, 2.8vw, 44px)/1.05 var(--f-disp); letter-spacing: -.03em; position: relative; z-index: 2 }
-.card h3 small { font-size: .5em; font-weight: 700; opacity: .7; letter-spacing: 0 }
+.card h3 small { font-size: .5em; font-weight: 700; opacity: .7; letter-spacing: 0; white-space: nowrap }
 .c-tapa h3 { font-size: clamp(36px, 4.4vw, 68px) }
+html[data-lang="en"] .c-maew h3, html[data-lang="en"] .c-jeongi h3 { font-size: clamp(22px, 2.1vw, 30px) }
+html[data-lang="en"] .c-saju h3 { font-size: clamp(19px, 1.75vw, 24px); line-height: 1.15 }
 .c-tag { margin: 10px 0 6px; font-weight: 700; font-size: 17px; line-height: 1.35; position: relative; z-index: 2 }
 .c-body { margin: 0; font-size: 15px; color: #1E1E1E; position: relative; z-index: 2 }
 .c-tapa .c-tag, .c-tapa .c-body { max-width: 52% }
-.c-tapa .c-stats { max-width: 60% }
-.c-stats b { white-space: nowrap }
-.c-stats { display: flex; gap: 26px; margin-top: auto; padding-top: 24px; position: relative; z-index: 2 }
-.c-stats > span { display: flex; flex-direction: column; font-size: 13.5px; font-weight: 600 }
-.c-stats b { font: 900 clamp(30px, 3vw, 46px)/1 var(--f-disp); letter-spacing: -.03em }
+.c-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; max-width: 52%; margin: auto 0 0; padding: 24px 0 0; position: relative; z-index: 2 }
+.c-chips li { padding: 6px 12px; border: 2px solid var(--ink); border-radius: 999px; background: rgba(255,255,255,.55); font-size: 13px; font-weight: 700; line-height: 1.3 }
 .peek { position: absolute; z-index: 1; width: 42%; max-width: 270px; right: 5%; bottom: -26%; border: var(--bw) solid var(--ink); border-radius: 26px; box-shadow: var(--sh); transform: rotate(6deg); transition: transform .45s var(--ease) }
 a.card:hover .peek { transform: rotate(2deg) translateY(-24px) }
 .c-hurga .peek { width: 62%; right: -6%; bottom: -30%; transform: rotate(-7deg) }
@@ -162,38 +166,70 @@ a.card:hover .mascot { transform: rotate(-10deg) scale(1.1) }
 .c-top .badge { margin-right: 56px }
 .c-jeongi .c-top { flex-wrap: wrap }
 a.card:hover .go { transform: rotate(45deg); background: var(--ink); color: #fff }
+/* saju: dark card, photo band with one link per country */
+.c-saju .c-body { color: #E6DCEF }
+.c-saju .ico { border-color: #FBF3E4; box-shadow: 3px 3px 0 #E7B95C }
+.saju-art { position: relative; z-index: 0; flex: 1 1 auto; min-height: 190px; display: flex; align-items: flex-end; margin: 22px -26px -26px; padding: 12px; border-top: var(--bw) solid var(--ink) }
+.saju-art img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18% }
+.saju-art::after { content: ""; position: absolute; z-index: -1; inset: 40% 0 0; background: linear-gradient(transparent, rgba(24, 12, 38, .78)) }
+.saju-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px }
+.saju-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 11px; white-space: nowrap; border: 2px solid var(--ink); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 2px 2px 0 var(--ink); transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s }
+.saju-links a:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); background: #F3D58C }
+/* maewsoi */
+.c-maew { padding-bottom: 96px }
+.c-maew h3 small { display: block; margin-top: 6px; font-size: .46em }
+.c-maew .mascot { left: auto; right: 14px; bottom: 4px; width: 96px }
+.c-maew:hover .mascot { transform: rotate(-8deg) scale(1.08) }
+/* gameplan: copy on the left, sample report panel on the right */
+.c-game .c-top { justify-content: flex-start; gap: 14px }
+.c-game .c-tag, .c-game .c-body { max-width: 54% }
+.game-mock { position: absolute; z-index: 1; right: 26px; bottom: 26px; width: 38%; max-width: 250px; padding: 16px 16px 18px; white-space: nowrap; border: var(--bw) solid var(--ink); border-radius: 22px; background: #0E100B; color: #F4F5EF; box-shadow: var(--sh); transform: rotate(3deg); transform-origin: 100% 100%; transition: transform .45s var(--ease); font-family: var(--f-body) }
+.c-game:hover .game-mock { transform: rotate(0deg) }
+.game-mock p { margin: 0 }
+.gm-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 700 9.5px/1 "Unbounded", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #A9AE9F }
+.gm-top i { font-style: normal; padding: 4px 8px; border-radius: 999px; background: rgba(212, 250, 75, .16); color: var(--game) }
+.gm-vs { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 12px !important; font: 800 17px/1 "Unbounded", sans-serif; letter-spacing: -.02em }
+.gm-vs span { font: 600 12px/1 var(--f-body); color: #A9AE9F }
+.game-mock ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.game-mock li { display: grid; grid-template-columns: 14px 1fr 38px; align-items: center; gap: 8px; font-size: 12px; font-weight: 700 }
+.game-mock li span { color: #A9AE9F }
+.game-mock li i { height: 9px; border-radius: 999px; background: linear-gradient(to right, #8E9384 var(--w), rgba(255,255,255,.1) 0) }
+.game-mock li:first-child i { background: linear-gradient(to right, var(--game) var(--w), rgba(255,255,255,.1) 0) }
+.game-mock li b { text-align: right; font-variant-numeric: tabular-nums }
 #globe { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y }
 #globe:active { cursor: grabbing }
-.g-cap { position: relative; z-index: 2; pointer-events: none; height: 100%; display: flex; flex-direction: column }
-.g-title { margin: 0; font: 800 20px/1.2 var(--f-disp); letter-spacing: -.02em }
-.g-legend { list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: 4px; font-size: 12px; font-weight: 600 }
+.g-cap { position: relative; z-index: 2; pointer-events: none; height: 100%; display: flex; flex-direction: column; align-items: flex-start }
+.g-title { margin: 0; font: 800 clamp(20px, 2vw, 28px)/1.2 var(--f-disp); letter-spacing: -.02em }
+.g-legend { list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; font-weight: 600; max-width: 46% }
 .g-legend li { display: flex; align-items: center; gap: 8px }
-.g-legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c) }
-.c-num { justify-content: flex-end; gap: 6px }
-.c-num b { font: 900 clamp(64px, 7vw, 110px)/.9 var(--f-disp); letter-spacing: -.05em; font-variant-numeric: tabular-nums }
-.c-num span { font-weight: 700; font-size: 15px; max-width: 18ch }
+.g-legend i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c) }
 @media (max-width: 1100px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .c-tapa { grid-column: 1 / 3; grid-row: 1 / 3 }
   .c-hurga { grid-column: 1 / 2; grid-row: 3 / 5 }
-  .c-globe { grid-column: 2 / 3; grid-row: 3; min-height: 280px }
-  .c-num { grid-column: 2 / 3; grid-row: 4 }
-  .c-jeongi { grid-column: 1 / 2; grid-row: 5 }
-  .c-num.alt { grid-column: 2 / 3; grid-row: 5 }
-  .c-kalapit { grid-column: 1 / 3; grid-row: 6 }
+  .c-saju { grid-column: 2 / 3; grid-row: 3 / 5 }
+  .c-kalapit { grid-column: 1 / 3; grid-row: 5 }
+  .c-maew { grid-column: 1 / 2; grid-row: 6 }
+  .c-jeongi { grid-column: 2 / 3; grid-row: 6 }
+  .c-game { grid-column: 1 / 3; grid-row: 7 }
+  .c-globe { grid-column: 1 / 3; grid-row: 8; min-height: 320px }
 }
 @media (max-width: 640px) {
   .bento { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 18px }
   .bento .card { grid-column: 1 / -1 !important; grid-row: auto !important }
   .c-tapa, .c-hurga { min-height: 470px }
-  .c-tapa .c-tag, .c-tapa .c-body, .c-tapa .c-stats { max-width: 100% }
+  .c-tapa .c-tag, .c-tapa .c-body { max-width: 100% }
   .c-tapa .peek { width: 52%; bottom: -34%; right: 4% }
-  .c-tapa .c-stats { display: none }
+  .c-chips { display: none }
   .c-hurga .peek { width: 52%; right: 4%; bottom: -32% }
-  .c-globe { min-height: 330px }
+  .saju-art { min-height: 240px }
+  .c-globe { min-height: 380px }
+  .g-legend { max-width: 100% }
   .c-kalapit { padding-bottom: 130px }
   .c-kalapit .c-tag, .c-kalapit .c-body { max-width: 100% }
-  .c-num { min-height: 200px }
+  .c-game .c-tag, .c-game .c-body { max-width: 100% }
+  .game-mock { position: relative; right: auto; top: auto; width: 100%; max-width: 320px; margin-top: 22px; transform: rotate(-1.5deg) }
+  .c-game:hover .game-mock { transform: rotate(0deg) }
 }
 
 /* ── crafts ── */
@@ -208,20 +244,6 @@ a.card:hover .go { transform: rotate(45deg); background: var(--ink); color: #fff
 .craft p { margin: 0; font-size: 15px; opacity: .85 }
 @media (max-width: 1100px) { .craft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 560px) { .craft-grid { grid-template-columns: 1fr } .craft { min-height: 0 } .craft h3 { padding-top: 26px } }
-
-/* ── numbers ── */
-.numbers { max-width: var(--max); margin: clamp(80px, 10vw, 130px) auto 0; padding: 0 var(--pad) }
-.numbers ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1.4fr 1fr 1fr; border: var(--bw) solid var(--ink); border-radius: var(--r); background: var(--jeongi); box-shadow: var(--sh); overflow: hidden }
-.numbers li { padding: 30px 26px; display: flex; flex-direction: column; gap: 8px }
-.numbers li + li { border-left: var(--bw) solid var(--ink) }
-.numbers b { white-space: nowrap; font: 900 clamp(40px, 4vw, 64px)/.95 var(--f-disp); letter-spacing: -.05em; font-variant-numeric: tabular-nums }
-.numbers span { font-weight: 700; font-size: 15px }
-@media (max-width: 860px) {
-  .numbers ul { grid-template-columns: 1fr 1fr }
-  .numbers li + li { border-left: 0 }
-  .numbers li:nth-child(even) { border-left: var(--bw) solid var(--ink) }
-  .numbers li:nth-child(n+3) { border-top: var(--bw) solid var(--ink) }
-}
 
 /* ── contact ── */
 .contact { max-width: var(--max); margin: 0 auto; padding: clamp(80px, 10vw, 130px) var(--pad) }

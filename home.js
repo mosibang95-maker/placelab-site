@@ -83,10 +83,12 @@
     var pins = [
       { p: HQ, c: "#FF5A4E", big: 1 },
       { p: ll(47.92, 106.92), c: "#9D7CF4", big: 1 },
-      { p: ll(14.6, 120.98), c: "#FFB547", big: 1 }
+      { p: ll(14.6, 120.98), c: "#FFB547", big: 1 },
+      { p: ll(13.75, 100.5), c: "#6FA5FF", big: 1 },
+      { p: ll(35.68, 139.69), c: "#FF8AC2", big: 1 }
     ];
-    /* TAPA TOPIK language regions (zh, id, ja, th, uk, uz, vi; mn and fil share the pins above) */
-    [[39.9, 116.4], [-6.2, 106.85], [35.68, 139.69], [13.75, 100.5], [50.45, 30.52], [41.3, 69.24], [21.03, 105.85]]
+    /* Thailand = MaewSoi, Tokyo = Myeongdong Saju (also Korea and Mongolia). TAPA TOPIK language regions (zh, id, uk, uz, vi; the rest share the pins above) */
+    [[39.9, 116.4], [-6.2, 106.85], [50.45, 30.52], [41.3, 69.24], [21.03, 105.85]]
       .forEach(function (a) { pins.push({ p: ll(a[0], a[1]), c: "#1FB5A3", big: 0 }); });
     function slerp(a, b, t) {
       var d = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), s = Math.sin(d);
@@ -104,7 +106,7 @@
       var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
       W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      R = Math.min(W, H) * 0.52; cx0 = W * 0.68; cy0 = H * 0.42;
+      var wide = W > 460; R = Math.min(W, H) * (wide ? 0.44 : 0.52); cx0 = W * (wide ? 0.7 : 0.68); cy0 = H * (wide ? 0.5 : 0.42);
       draw(0);
     }
     function proj(v) {
@@ -158,21 +160,13 @@
     requestAnimationFrame(loop);
   }
 
-  /* ── reveal + counters ── */
-  function count(el) {
-    var to = +el.dataset.to, suf = el.dataset.suffix || "", t0 = null;
-    if (still) return;
-    function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1200); k = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(to * k).toLocaleString("en-US") + (k === 1 ? suf : ""); if (k < 1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
-  }
+  /* ── reveal ── */
   var rvs = document.querySelectorAll(".rv");
   if ("IntersectionObserver" in window && !still) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         e.target.classList.add("in");
-        e.target.querySelectorAll(".count").forEach(count);
-        if (e.target.classList.contains("count")) count(e.target);
         io.unobserve(e.target);
       });
     }, { threshold: 0.12 });
