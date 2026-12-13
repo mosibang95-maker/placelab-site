@@ -155,7 +155,7 @@ tr:last-child td{border-bottom:0}
 <script>
 (function(){
 var SB_URL="https://zlzteilnrjpyhvvbmnnq.supabase.co", SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsenRlaWxucmpweWh2dmJtbm5xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1NDAyNzMsImV4cCI6MjA5MjExNjI3M30.55UjvNVyVvdXcB-M7Q1WVnbTdteVIVj9lmjckCxqfYI";
-var sb=supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"tapa-admin-auth"}});
+var sb=supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"tapa-admin-auth",lock:function(n,t,fn){return fn()}}});
 var $=function(id){return document.getElementById(id)};
 var data=null, chan=null, pollT=null, debT=null, loading=false;
 
@@ -296,7 +296,10 @@ $("lo").onclick=async function(){await sb.auth.signOut();showLogin("로그아웃
 $("rf").onclick=load;
 $("days").onchange=load;
 sb.auth.onAuthStateChange(function(ev,s){if(ev==="TOKEN_REFRESHED"&&s)sb.realtime.setAuth(s.access_token)});
-sb.auth.getSession().then(function(r){if(r.data.session)showApp();else showLogin()});
+// 저장된 로그인 확인 — 응답이 늦으면(3초) 로그인 화면부터 보여 줌
+var decided=false;
+setTimeout(function(){if(!decided){decided=true;showLogin()}},3000);
+sb.auth.getSession().then(function(r){var s=r.data.session;if(decided){if(s)showApp();return}decided=true;if(s)showApp();else showLogin()},function(){if(!decided){decided=true;showLogin()}});
 })();
 </script>
 </body>
