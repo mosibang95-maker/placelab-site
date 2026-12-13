@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TAPA 관리자</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{color-scheme:light;--bg:#F6F5F3;--card:#fff;--line:#E7E4E0;--text:#15171C;--sub:#6B6F78;--muted:#9A9AA5;--accent:#FF5A4E;--s1:#257de0;--good:#008a17;--warn:#b26b00;--bad:#d43c3d;--chip:#F1EFEC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121315;--card:#1B1D20;--line:#2C2F34;--text:#EFEFEF;--sub:#A3A6AD;--muted:#7A7D84;--s1:#338ced;--good:#0aac23;--warn:#e0a020;--bad:#eb6263;--chip:#24272B}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121315;--card:#1B1D20;--line:#2C2F34;--text:#EFEFEF;--sub:#A3A6AD;--muted:#7A7D84;--s1:#338ced;--good:#0aac23;--warn:#e0a020;--bad:#eb6263;--chip:#24272B}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+header h1{font-size:17px;font-weight:800;margin-right:auto}
+header h1 b{color:var(--accent)}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 25%,transparent)}
+select,button,input{font:inherit;color:inherit}
+select,button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer}
+button.pri{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
+h2{font-size:15px;font-weight:800;margin:26px 0 10px}
+h2 small{font-weight:500;color:var(--sub);font-size:12px;margin-left:6px}
+.grid{display:grid;gap:10px}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile .l{color:var(--sub);font-size:12px}
+.tile .v{font-size:26px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.tile .s{color:var(--muted);font-size:12px}
+.tile.hi .v{color:var(--accent)}
+.cols{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.grid>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card h3{font-size:13px;font-weight:700;margin-bottom:8px}
+.card h3 span{color:var(--sub);font-weight:500}
+.tbl{overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--sub);font-weight:600;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td.t{text-align:left}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 8px;font-size:12px}
+.ok{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}.wa{color:var(--warn);font-weight:700}
+.empty{color:var(--muted);padding:8px 0}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:150px;overflow:visible}
+.chart .ax{fill:var(--muted);font-size:10px}
+.chart .gl{stroke:var(--line)}
+.chart rect.b{fill:var(--s1)}
+.chart rect.h{fill:transparent;cursor:crosshair}
+.chart rect.h:hover+rect.b,.chart g:hover rect.b{opacity:.75}
+.tip{position:absolute;pointer-events:none;background:var(--text);color:var(--bg);font-size:12px;padding:5px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.funnel .row{display:grid;grid-template-columns:110px 1fr 60px;gap:8px;align-items:center;margin:5px 0}
+.funnel .bar{height:14px;background:var(--chip);border-radius:4px;overflow:hidden}
+.funnel .bar i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0}
+.funnel .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.feed{max-height:420px;overflow:auto}
+.feed tr.new td{animation:fl 2.5s ease-out}
+@keyframes fl{from{background:color-mix(in srgb,var(--accent) 22%,transparent)}to{background:transparent}}
+#login{max-width:360px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px}
+#login h1{font-size:20px;margin-bottom:4px}
+#login p{color:var(--sub);margin-bottom:16px}
+#login input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:10px}
+#login button{width:100%;padding:11px}
+.err{color:var(--bad);margin-top:10px;min-height:1em}
+.note{color:var(--muted);font-size:12px;margin-top:20px}
+.hide{display:none!important}
+@media (max-width:600px){.wrap{padding:12px 16px}.tile .v{font-size:22px}.cols{grid-template-columns:minmax(0,1fr)}header h1{width:100%}}
+</style>
+</head>
+<body>
+<div id="login" class="hide">
+  <h1>TAPA 관리자</h1>
+  <p>관리자 계정으로만 들어갈 수 있습니다.</p>
+  <form id="lf">
+    <input id="em" type="email" autocomplete="username" placeholder="이메일" required>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" required>
+    <button class="pri" type="submit">로그인</button>
+  </form>
+  <div class="err" id="lerr"></div>
+</div>
+
+<div id="app" class="hide">
+<header><div class="wrap">
+  <h1><b>TAPA</b> TOPIK 관리자</h1>
+  <span class="live"><span class="dot" id="dot"></span><span id="livet">연결 중…</span></span>
+  <select id="days" aria-label="기간">
+    <option value="7">최근 7일</option><option value="14" selected>최근 14일</option>
+    <option value="30">최근 30일</option><option value="60">최근 60일</option><option value="90">최근 90일</option>
+  </select>
+  <button id="rf">새로고침</button>
+  <button id="lo">로그아웃</button>
+</div></header>
+
+<main class="wrap">
+  <h2>핵심 지표 <small id="gen"></small></h2>
+  <div class="grid kpis" id="kpis"></div>
+
+  <h2>오늘 흐름 <small>홍보 링크 → 스토어 → 첫 실행 → 가입 → 요금제 → 결제 (테스트 계정 제외, 한국 시간)</small></h2>
+  <div class="card funnel" id="funnel"></div>
+
+  <h2>날짜별 추이</h2>
+  <div class="grid cols">
+    <div class="card"><h3>신규 가입자</h3><div class="chart" id="c_new"></div></div>
+    <div class="card"><h3>공부한 사용자 <span>(그날 학습 기록이 있는 사람)</span></h3><div class="chart" id="c_act"></div></div>
+    <div class="card"><h3>학습 활동 수 <span>(문제 풀이 등)</span></h3><div class="chart" id="c_ev"></div></div>
+    <div class="card"><h3>새 7일 체험 시작</h3><div class="chart" id="c_tr"></div></div>
+  </div>
+  <div class="card" style="margin-top:10px"><h3>날짜별 퍼널 표</h3><div class="tbl" id="t_daily"></div></div>
+
+  <h2>앱별 · 나라별</h2>
+  <div class="grid cols">
+    <div class="card"><h3>앱별</h3><div class="tbl" id="t_app"></div></div>
+    <div class="card"><h3>가입 국가</h3><div class="tbl" id="t_country"></div></div>
+  </div>
+
+  <h2>유입</h2>
+  <div class="grid cols">
+    <div class="card"><h3>유입 경로(src) <span>기간 내</span></h3><div class="tbl" id="t_src"></div></div>
+    <div class="card"><h3>첫 실행 기기 <span>기간 내</span></h3><div class="tbl" id="t_pf"></div></div>
+  </div>
+
+  <h2>결제 · 구독</h2>
+  <div class="grid cols">
+    <div class="card"><h3>구독 기록 <span>(관리자 지급 제외, 최근 60건)</span></h3><div class="tbl" id="t_subs" style="max-height:420px"></div></div>
+    <div class="card"><h3>진행 중인 7일 체험자 활동</h3><div class="tbl" id="t_trials" style="max-height:420px"></div></div>
+    <div class="card"><h3>결제 실패 이유 <span>기간 내</span></h3><div class="tbl" id="t_fail"></div></div>
+    <div class="card"><h3>스토어 서버 알림 <span>기간 내</span></h3><div class="tbl" id="t_notice"></div></div>
+  </div>
+
+  <h2>학습 · 콘텐츠 · 커뮤니티</h2>
+  <div class="grid cols">
+    <div class="card"><h3>학습 종류 <span>최근 7일</span></h3><div class="tbl" id="t_kinds"></div></div>
+    <div class="card"><h3>학습 · 콘텐츠</h3><div class="tbl" id="t_learn"></div></div>
+    <div class="card"><h3>커뮤니티</h3><div class="tbl" id="t_comm"></div></div>
+    <div class="card"><h3>최근 신고</h3><div class="tbl" id="t_rep"></div></div>
+  </div>
+
+  <h2>실시간 기록 <small>새 기록이 들어오면 바로 위에 추가됩니다</small></h2>
+  <div class="grid cols">
+    <div class="card"><h3>최근 앱·링크 기록</h3><div class="tbl feed" id="t_feed"></div></div>
+    <div class="card"><h3>최근 가입자</h3><div class="tbl feed" id="t_users"></div></div>
+  </div>
+
+  <p class="note">· 관리자 PRO 지급 계정·테스트 계정·그 기기의 기록은 숫자에서 뺍니다(실시간 기록에는 '테스트'로 표시).<br>· 이메일은 표시하지 않습니다. 새 기록이 생기면 몇 초 안에 자동 갱신되고, 그 외에도 1분마다 다시 읽습니다.</p>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+var SB_URL="https://zlzteilnrjpyhvvbmnnq.supabase.co", SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsenRlaWxucmpweWh2dmJtbm5xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1NDAyNzMsImV4cCI6MjA5MjExNjI3M30.55UjvNVyVvdXcB-M7Q1WVnbTdteVIVj9lmjckCxqfYI";
+var sb=supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"tapa-admin-auth"}});
+var $=function(id){return document.getElementById(id)};
+var data=null, chan=null, pollT=null, debT=null, loading=false;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function n(v){v=Number(v||0);return v.toLocaleString("ko-KR")}
+function kst(ts,withDate){if(!ts)return"";var d=new Date(ts);var o={timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit",hour12:false};if(withDate!==false){o.month="2-digit";o.day="2-digit"}return d.toLocaleString("ko-KR",o)}
+function ago(ts){if(!ts)return"-";var s=(Date.now()-new Date(ts).getTime())/1000;if(s<60)return"방금";if(s<3600)return Math.floor(s/60)+"분 전";if(s<86400)return Math.floor(s/3600)+"시간 전";return Math.floor(s/86400)+"일 전"}
+function app(a){return esc(String(a||"-").replace(/^tapa-/,"").toUpperCase())}
+var EV={get_view:"링크 열람",get_store:"스토어 이동",app_first_open:"앱 첫 실행",signup:"가입",pricing_view:"요금제 열람",purchase_start:"결제 시작",purchase_success:"결제 성공",purchase_fail:"결제 실패",restore:"구매 복원",store_notice:"스토어 알림"};
+var SRC={google_play:"구글 결제",apple:"애플 결제",welcome_trial:"7일 체험",invite:"초대 보상",admin:"관리자 지급"};
+
+function table(rows,cols){
+  if(!rows||!rows.length)return '<div class="empty">아직 없음</div>';
+  var h="<table><thead><tr>"+cols.map(function(c){return"<th>"+esc(c[1])+"</th>"}).join("")+"</tr></thead><tbody>";
+  rows.forEach(function(r){h+="<tr>"+cols.map(function(c){var v=c[2]?c[2](r[c[0]],r):esc(r[c[0]]);return"<td"+(c[3]?' class="t"':"")+">"+v+"</td>"}).join("")+"</tr>"});
+  return h+"</tbody></table>";
+}
+function kv(list){return "<table><tbody>"+list.map(function(x){return"<tr><td class='t'>"+esc(x[0])+"</td><td><b>"+x[1]+"</b></td></tr>"}).join("")+"</tbody></table>"}
+
+function bars(el,rows,key,label){
+  var W=600,H=150,P={l:28,r:6,t:8,b:20},max=0;
+  rows.forEach(function(r){max=Math.max(max,Number(r[key]||0))});
+  var top=max<=4?4:Math.ceil(max/4)*4, iw=W-P.l-P.r, ih=H-P.t-P.b, bw=iw/rows.length, gap=Math.min(4,bw*.25);
+  var s='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+esc(label)+'">';
+  for(var i=0;i<=4;i++){var y=P.t+ih-ih*i/4;s+='<line class="gl" x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y+'" y2="'+y+'"/>';s+='<text class="ax" x="'+(P.l-4)+'" y="'+(y+3)+'" text-anchor="end">'+n(top*i/4)+'</text>'}
+  var step=Math.ceil(rows.length/7);
+  rows.forEach(function(r,i){var v=Number(r[key]||0),h=top?ih*v/top:0,x=P.l+i*bw+gap/2,w=Math.max(1,bw-gap),y=P.t+ih-h;
+    var lab=String(r.day).slice(5).replace("-","/");
+    s+='<g data-i="'+i+'"><rect class="h" x="'+(P.l+i*bw)+'" y="'+P.t+'" width="'+bw+'" height="'+ih+'"/>';
+    if(h>0){var rr=Math.min(4,w/2,h);s+='<path class="bp" fill="var(--s1)" d="M'+x+','+(y+h)+'V'+(y+rr)+'Q'+x+','+y+' '+(x+rr)+','+y+'H'+(x+w-rr)+'Q'+(x+w)+','+y+' '+(x+w)+','+(y+rr)+'V'+(y+h)+'Z"/>'}
+    s+='</g>';
+    if(i%step===0||i===rows.length-1)s+='<text class="ax" x="'+(x+w/2)+'" y="'+(H-5)+'" text-anchor="middle">'+lab+'</text>'});
+  s+='</svg><div class="tip"></div>';
+  el.innerHTML=s;
+  var tip=el.querySelector(".tip"),svg=el.querySelector("svg");
+  svg.querySelectorAll("g[data-i]").forEach(function(g){
+    g.addEventListener("mousemove",function(e){var r=rows[+g.dataset.i],b=el.getBoundingClientRect();tip.textContent=String(r.day).slice(5).replace("-","/")+" · "+label+" "+n(r[key]);tip.style.left=(e.clientX-b.left)+"px";tip.style.top=(e.clientY-b.top)+"px";tip.style.display="block";g.querySelectorAll(".bp").forEach(function(p){p.style.opacity=.75})});
+    g.addEventListener("mouseleave",function(){tip.style.display="none";g.querySelectorAll(".bp").forEach(function(p){p.style.opacity=1})});
+  });
+}
+
+function render(d){
+  data=d;
+  var k=d.kpi;
+  $("gen").textContent="기준 "+kst(d.generated_at)+" (한국 시간)";
+  var T=[
+    ["유료 구독 (유효)",k.paid_active,"지금까지 결제 "+n(k.paid_total_ever)+"명",1],
+    ["7일 체험 중",k.trial_active,"누적 "+n(k.trial_total)+"명"],
+    ["전체 가입자",k.users_total,"오늘 +"+n(k.users_today)+" · 7일 +"+n(k.users_7d)],
+    ["오늘 공부한 사람",k.dau,"7일 "+n(k.wau)+" · 30일 "+n(k.mau)],
+    ["오늘 학습 활동",k.study_events_today,"문제 풀이 등 기록 수"],
+    ["오늘 앱 첫 실행",k.real_open_today,"실제 기기 기준"],
+    ["오늘 가입",k.signup_today,"30일 가입 "+n(k.users_30d)],
+    ["오늘 결제 시도",k.purchase_start_today,"성공 "+n(k.purchase_success_today)],
+    ["초대 보상 PRO",k.invite_active,"관리자 지급 "+n(k.admin_grants_active)+"건 (제외)"]
+  ];
+  $("kpis").innerHTML=T.map(function(t){return'<div class="tile'+(t[3]?" hi":"")+'"><div class="l">'+esc(t[0])+'</div><div class="v">'+n(t[1])+'</div><div class="s">'+esc(t[2])+'</div></div>'}).join("");
+
+  var F=[["링크 열람",k.get_view_today],["스토어 이동",k.get_store_today],["앱 첫 실행",k.real_open_today],["가입",k.signup_today],["요금제 열람",k.pricing_view_today],["결제 시작",k.purchase_start_today],["결제 성공",k.purchase_success_today]];
+  var fm=Math.max.apply(null,F.map(function(f){return Number(f[1]||0)}).concat([1]));
+  $("funnel").innerHTML=F.map(function(f){return'<div class="row"><span>'+esc(f[0])+'</span><div class="bar"><i style="width:'+(100*Number(f[1]||0)/fm)+'%"></i></div><span class="n">'+n(f[1])+'</span></div>'}).join("");
+
+  bars($("c_new"),d.daily,"new_users","신규 가입");
+  bars($("c_act"),d.daily,"active","공부한 사람");
+  bars($("c_ev"),d.daily,"study_events","학습 활동");
+  bars($("c_tr"),d.daily,"trials","체험 시작");
+
+  var dl=d.daily.slice().reverse();
+  $("t_daily").innerHTML=table(dl,[["day","날짜",function(v){return esc(String(v).slice(5))}],["get_view","링크"],["get_store","스토어"],["real_open","첫 실행"],["signup","가입"],["new_users","신규 회원"],["active","공부"],["pricing_view","요금제"],["purchase_start","결제 시작"],["purchase_success","성공",function(v){return v>0?'<span class="ok">'+n(v)+'</span>':n(v)}],["purchase_fail","실패",function(v){return v>0?'<span class="bad">'+n(v)+'</span>':n(v)}],["trials","체험"]]);
+  $("t_app").innerHTML=table(d.by_app,[["app","앱",app],["users","가입자",n],["new_7d","7일 신규",n],["active_7d","7일 공부",n],["trials","체험 중",n],["paid","유료",function(v){return v>0?'<span class="ok">'+n(v)+'</span>':n(v)}]]);
+  $("t_country").innerHTML=table(d.by_country,[["country","국가",function(v){return '<span class="chip">'+esc(v)+'</span>'}],["users","가입자",n],["new_7d","7일 신규",n]]);
+  $("t_src").innerHTML=table(d.sources,[["src","경로",function(v){return esc(v)},1],["get_view","링크",n],["get_store","스토어",n],["first_open","첫 실행",n],["signup","가입",n]]);
+  $("t_pf").innerHTML=table(d.by_platform,[["platform","기기"],["n","첫 실행",n]]);
+  $("t_subs").innerHTML=table(d.subscriptions,[["started_at","시작",function(v){return esc(kst(v))}],["source","종류",function(v){return esc(SRC[v]||v)}],["plan","요금제"],["user_app","앱",app],["name","닉네임",esc,1],["expires_at","만료",function(v,r){return (r.active?'<span class="ok">':'<span style="color:var(--muted)">')+esc(kst(v))+"</span>"}]]);
+  $("t_trials").innerHTML=table(d.trials,[["user_app","앱",app],["app_id","기기",function(v){return esc(v||"-")}],["name","닉네임",esc,1],["expires_at","종료",function(v){return esc(kst(v))}],["study_days","공부한 날",function(v){return v>=2?'<span class="ok">'+n(v)+'</span>':v==0?'<span class="bad">0</span>':n(v)}],["events","활동",n],["pricing_views","요금제 봄",n],["last_active","마지막 활동",function(v){return esc(ago(v))}]]);
+  $("t_fail").innerHTML=table(d.pay_fail_reasons,[["app","앱",app],["platform","기기"],["reason","이유",esc,1],["n","건수",n]]);
+  $("t_notice").innerHTML=table(d.store_notices,[["kind","알림 종류",esc,1],["app","앱",app],["n","건수",n]]);
+  $("t_kinds").innerHTML=table(d.study_kinds,[["kind","종류",esc,1],["n","기록",n],["users","사람",n],["correct_pct","정답률",function(v){return v==null?"-":esc(v)+"%"}]]);
+  var L=d.learning,C=d.content,M=d.community;
+  $("t_learn").innerHTML=kv([["모의고사 (7일 / 누적)",n(L.mock_exams_7d)+" / "+n(L.mock_exams_total)],["모의고사 평균 점수 (30일)",L.mock_avg_score_30d==null?"-":esc(L.mock_avg_score_30d)+"%"],["게임 플레이 (7일)",n(L.games_7d)],["문제 진도 갱신 (7일)",n(L.question_progress_7d)],["연속 7일 이상 공부한 사람",n(L.streak_7plus)],["TOPIK 기출 문항",n(C.topik_questions)],["기출 세트",n(C.question_sets)],["일반 문제",n(C.questions)],["단어",n(C.words)]]);
+  $("t_comm").innerHTML=kv([["게시글 (7일 / 누적)",n(M.posts_7d)+" / "+n(M.posts_total)],["댓글 (7일)",n(M.comments_7d)],["퀴즈 댓글·팁 (7일)",n(M.quiz_comments_7d)],["신고 (30일)",M.reports_30d>0?'<span class="wa">'+n(M.reports_30d)+'</span>':"0"],["초대 보상 지급",n(M.invites_granted)]]);
+  $("t_rep").innerHTML=table(M.recent_reports,[["created_at","시각",function(v){return esc(kst(v))}],["target_type","대상"],["app_id","앱",app],["reason","이유",esc,1]]);
+  renderFeed(d.recent_events,null);
+  $("t_users").innerHTML=table(d.recent_users,[["created_at","가입",function(v){return esc(kst(v))}],["app_id","앱",app],["country_code","국가",function(v){return esc(v||"-")}],["name","닉네임",esc,1],["streak","연속",n],["points","포인트",n]]);
+}
+
+function evCell(v,r){var t=esc(EV[v]||v);if(v==="purchase_success")return'<span class="ok">'+t+"</span>";if(v==="purchase_fail")return'<span class="bad">'+t+"</span>";return t}
+function renderFeed(rows,newId){
+  $("t_feed").innerHTML=table(rows,[["created_at","시각",function(v){return esc(kst(v))}],["event","기록",evCell,1],["app_id","앱",app],["platform","기기",function(v){return esc(v||"-")}],["src","경로",function(v){return esc(v||"-")}],["info","내용",function(v,r){return (r.is_test?'<span class="chip">테스트</span> ':"")+esc(v)}]]);
+  if(newId!=null){var tr=$("t_feed").querySelector("tbody tr");if(tr)tr.className="new"}
+}
+
+function setLive(on,txt){$("dot").className="dot"+(on?" on":"");$("livet").textContent=txt}
+
+async function load(){
+  if(loading)return;loading=true;
+  try{
+    var r=await sb.rpc("admin_dashboard",{p_days:Number($("days").value)});
+    if(r.error){
+      if(/not admin/i.test(r.error.message||"")){await sb.auth.signOut();showLogin("관리자 계정이 아닙니다.");return}
+      throw r.error;
+    }
+    render(r.data);
+    setLive(!!chan&&chan.state==="joined",(chan&&chan.state==="joined"?"실시간 연결됨":"자동 갱신")+" · "+kst(new Date(),false));
+  }catch(e){setLive(false,"불러오기 실패: "+(e.message||e))}
+  finally{loading=false}
+}
+function soon(){clearTimeout(debT);debT=setTimeout(load,2500)}
+
+function startLive(){
+  if(chan)return;
+  chan=sb.channel("admin-live")
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"funnel_events"},function(p){
+      if(data&&p.new){var r=p.new;var m=r.meta||{};data.recent_events.unshift({created_at:r.created_at,event:r.event,src:r.src,app_id:r.app_id,platform:r.platform,is_test:false,info:m.reason||m.plan||m.product||""});data.recent_events=data.recent_events.slice(0,60);renderFeed(data.recent_events,r.id)}
+      soon();
+    })
+    .on("postgres_changes",{event:"*",schema:"public",table:"app_subscriptions"},soon)
+    .subscribe(function(st){if(st==="SUBSCRIBED")setLive(true,"실시간 연결됨");else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT")setLive(false,"실시간 끊김 · 1분마다 갱신")});
+  clearInterval(pollT);
+  pollT=setInterval(function(){if(!document.hidden)load()},60000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
+}
+
+function showLogin(msg){$("app").classList.add("hide");$("login").classList.remove("hide");$("lerr").textContent=msg||"";if(chan){sb.removeChannel(chan);chan=null}clearInterval(pollT)}
+async function showApp(){
+  $("login").classList.add("hide");$("app").classList.remove("hide");
+  var s=(await sb.auth.getSession()).data.session;if(s)sb.realtime.setAuth(s.access_token);
+  await load();if(!$("app").classList.contains("hide"))startLive();
+}
+
+$("lf").addEventListener("submit",async function(e){
+  e.preventDefault();$("lerr").textContent="확인 중…";
+  var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+  if(r.error){$("lerr").textContent="로그인 실패: 이메일 또는 비밀번호를 확인하세요.";return}
+  $("pw").value="";showApp();
+});
+$("lo").onclick=async function(){await sb.auth.signOut();showLogin("로그아웃했습니다.")};
+$("rf").onclick=load;
+$("days").onchange=load;
+sb.auth.onAuthStateChange(function(ev,s){if(ev==="TOKEN_REFRESHED"&&s)sb.realtime.setAuth(s.access_token)});
+sb.auth.getSession().then(function(r){if(r.data.session)showApp();else showLogin()});
+})();
+</script>
+</body>
+</html>
