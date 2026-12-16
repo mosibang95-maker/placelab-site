@@ -232,8 +232,24 @@ a.card:hover .go { transform: rotate(45deg); background: var(--ink); color: #fff
   .c-game:hover .game-mock { transform: rotate(0deg) }
 }
 
+/* ── roblox games ── */
+.rbx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+.rbx { position: relative; display: flex; flex-direction: column; overflow: hidden; border: var(--bw) solid var(--ink); border-radius: var(--r); box-shadow: var(--sh); text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s var(--ease) }
+.rbx.rv.in { transition: opacity .7s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease) }
+.rbx:hover { transform: translate(-4px, -4px) !important; box-shadow: var(--sh-lg) }
+.r-octa { background: #8FD8FF } .r-pets { background: #FFB3D1 }
+.rbx-art { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-bottom: var(--bw) solid var(--ink) }
+.rbx-in { padding: 24px 26px 28px }
+.rbx .c-top .badge { margin-right: 0 }
+.rbx h3 { margin: 0; font: 900 clamp(26px, 2.8vw, 42px)/1.08 var(--f-disp); letter-spacing: -.03em }
+.rbx:hover .go { transform: rotate(45deg); background: var(--ink); color: #fff }
+.rbx-more { margin: 30px 0 0 }
+@media (max-width: 760px) { .rbx-grid { grid-template-columns: 1fr } }
+
 /* ── crafts ── */
-.craft-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px }
+.craft-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px }
+.craft-grid > li { grid-column: span 2 }
+.craft-grid > li:nth-child(-n+2) { grid-column: span 3 }
 .craft { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 300px; padding: 26px; border: var(--bw) solid var(--ink); border-radius: var(--r); background: var(--white); box-shadow: var(--sh); text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s, color .25s }
 .craft:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0 var(--coral); background: var(--ink); color: var(--paper) }
 .craft .no { position: absolute; right: 22px; top: 18px; font: 900 44px/1 var(--f-disp); color: transparent; -webkit-text-stroke: 2px var(--ink); opacity: .5 }
@@ -242,8 +258,8 @@ a.card:hover .go { transform: rotate(45deg); background: var(--ink); color: #fff
 .craft:hover .ic { background: var(--coral) }
 .craft h3 { margin: auto 0 10px; padding-top: 40px; font: 800 clamp(20px, 1.9vw, 27px)/1.15 var(--f-disp); letter-spacing: -.02em }
 .craft p { margin: 0; font-size: 15px; opacity: .85 }
-@media (max-width: 1100px) { .craft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
-@media (max-width: 560px) { .craft-grid { grid-template-columns: 1fr } .craft { min-height: 0 } .craft h3 { padding-top: 26px } }
+@media (max-width: 1100px) { .craft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } .craft-grid > li:nth-child(n) { grid-column: auto } .craft-grid > li:last-child { grid-column: 1 / -1 } }
+@media (max-width: 560px) { .craft-grid { grid-template-columns: minmax(0, 1fr) } .craft { min-height: 0 } .craft h3 { padding-top: 26px } }
 
 /* ── contact ── */
 .contact { max-width: var(--max); margin: 0 auto; padding: clamp(80px, 10vw, 130px) var(--pad) }
